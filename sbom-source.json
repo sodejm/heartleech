@@ -1,0 +1,31 @@
+{
+  "inputs": {
+    "Makefile": "b836bbc6d06a2c17d4b97841fafaac03287f3caf1a082d6e1485669b000d7f7f",
+    "heartleech.c": "c5092acfa34a789038f401b26a491df8b4dab212b9c5a1df2c058f66fe452c93",
+    "vs10/heartleech.sln": "eade8c932ef9126ca97f6005739ece6dfb15818d103e727d3f993e0837892901",
+    "vs10/heartleech.vcxproj": "33320c8d51cc0a06492ccfbd79e6305132b1118e4085000e501e945fba55fc06",
+    "vs10/heartleech.vcxproj.filters": "a6503d0c81558a3aea292f7a269bb0dc27cf57651cfdb098a17692063558fd1b"
+  },
+  "dependencies": [
+    {
+      "type": "library",
+      "bom-ref": "source:openssl-1.0.1f",
+      "name": "OpenSSL",
+      "version": "1.0.1f",
+      "purl": "pkg:generic/openssl@1.0.1f",
+      "description": "Version declared by the Makefile and the Win32 source configuration"
+    },
+    {
+      "type": "library",
+      "bom-ref": "source:openssl-x64",
+      "name": "OpenSSL",
+      "description": "Visual Studio x64 configuration uses a local openssl64 directory with unspecified version"
+    },
+    {
+      "type": "library",
+      "bom-ref": "source:winsock",
+      "name": "Winsock",
+      "description": "Visual Studio Windows builds declare the WS2_32 import library"
+    }
+  ]
+}

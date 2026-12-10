@@ -1,0 +1,190 @@
+{
+  "$schema": "https://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "source:heartleech",
+      "name": "heartleech"
+    },
+    "properties": [
+      {
+        "name": "heartleech:source:sha256:Makefile",
+        "value": "b836bbc6d06a2c17d4b97841fafaac03287f3caf1a082d6e1485669b000d7f7f"
+      },
+      {
+        "name": "heartleech:source:sha256:heartleech.c",
+        "value": "c5092acfa34a789038f401b26a491df8b4dab212b9c5a1df2c058f66fe452c93"
+      },
+      {
+        "name": "heartleech:source:sha256:vs10/heartleech.sln",
+        "value": "eade8c932ef9126ca97f6005739ece6dfb15818d103e727d3f993e0837892901"
+      },
+      {
+        "name": "heartleech:source:sha256:vs10/heartleech.vcxproj",
+        "value": "33320c8d51cc0a06492ccfbd79e6305132b1118e4085000e501e945fba55fc06"
+      },
+      {
+        "name": "heartleech:source:sha256:vs10/heartleech.vcxproj.filters",
+        "value": "a6503d0c81558a3aea292f7a269bb0dc27cf57651cfdb098a17692063558fd1b"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "file",
+      "bom-ref": "artifact:bin/kali32/heartleech",
+      "name": "bin/kali32/heartleech",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e3f83d70b4077210a7ddc421f76ac3f7fb520ff8675d88d91299e721afec80f3"
+        }
+      ],
+      "properties": [
+        {
+          "name": "heartleech:binary:format",
+          "value": "ELF"
+        },
+        {
+          "name": "heartleech:binary:openssl-version-string",
+          "value": "OpenSSL 1.1.0"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "artifact:bin/win32/heartleech.exe",
+      "name": "bin/win32/heartleech.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "66e364c8ff5fa9e925b04606c4b6f3b71344871aedb72328fc913841467c2ae2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "heartleech:binary:format",
+          "value": "PE"
+        },
+        {
+          "name": "heartleech:binary:openssl-version-string",
+          "value": "OpenSSL 1.0.1f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "import:ELF:libc.so.6",
+      "name": "libc.so.6",
+      "description": "Dynamic ELF import"
+    },
+    {
+      "type": "library",
+      "bom-ref": "import:ELF:libdl.so.2",
+      "name": "libdl.so.2",
+      "description": "Dynamic ELF import"
+    },
+    {
+      "type": "library",
+      "bom-ref": "import:PE:ADVAPI32.DLL",
+      "name": "ADVAPI32.DLL",
+      "description": "Dynamic PE import"
+    },
+    {
+      "type": "library",
+      "bom-ref": "import:PE:GDI32.DLL",
+      "name": "GDI32.DLL",
+      "description": "Dynamic PE import"
+    },
+    {
+      "type": "library",
+      "bom-ref": "import:PE:KERNEL32.DLL",
+      "name": "KERNEL32.DLL",
+      "description": "Dynamic PE import"
+    },
+    {
+      "type": "library",
+      "bom-ref": "import:PE:MSVCR100D.DLL",
+      "name": "MSVCR100D.DLL",
+      "description": "Dynamic PE import"
+    },
+    {
+      "type": "library",
+      "bom-ref": "import:PE:USER32.DLL",
+      "name": "USER32.DLL",
+      "description": "Dynamic PE import"
+    },
+    {
+      "type": "library",
+      "bom-ref": "import:PE:WS2_32.DLL",
+      "name": "WS2_32.DLL",
+      "description": "Dynamic PE import"
+    },
+    {
+      "type": "library",
+      "bom-ref": "source:openssl-1.0.1f",
+      "name": "OpenSSL",
+      "version": "1.0.1f",
+      "purl": "pkg:generic/openssl@1.0.1f",
+      "description": "Version declared by the Makefile and the Win32 source configuration"
+    },
+    {
+      "type": "library",
+      "bom-ref": "source:openssl-x64",
+      "name": "OpenSSL",
+      "description": "Visual Studio x64 configuration uses a local openssl64 directory with unspecified version"
+    },
+    {
+      "type": "library",
+      "bom-ref": "source:winsock",
+      "name": "Winsock",
+      "description": "Visual Studio Windows builds declare the WS2_32 import library"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "source:heartleech",
+      "dependsOn": [
+        "source:openssl-1.0.1f",
+        "source:openssl-x64",
+        "source:winsock"
+      ]
+    },
+    {
+      "ref": "artifact:bin/kali32/heartleech",
+      "dependsOn": [
+        "import:ELF:libc.so.6",
+        "import:ELF:libdl.so.2"
+      ]
+    },
+    {
+      "ref": "artifact:bin/win32/heartleech.exe",
+      "dependsOn": [
+        "import:PE:ADVAPI32.DLL",
+        "import:PE:GDI32.DLL",
+        "import:PE:KERNEL32.DLL",
+        "import:PE:MSVCR100D.DLL",
+        "import:PE:USER32.DLL",
+        "import:PE:WS2_32.DLL"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "source:heartleech",
+        "artifact:bin/kali32/heartleech",
+        "artifact:bin/win32/heartleech.exe"
+      ],
+      "dependencies": [
+        "source:heartleech",
+        "artifact:bin/kali32/heartleech",
+        "artifact:bin/win32/heartleech.exe"
+      ]
+    }
+  ]
+}
